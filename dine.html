@@ -1,20 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stello Thassos — Dinner</title>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../menustyles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stello Thassos — Dinner menu</title>
+<meta name="description" content="The dinner menu at Stello, Thassos.">
+<meta name="theme-color" content="#F9F7EF">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="stylesheet" href="menustyles.css">
 </head>
-<body>
-
-  <main class="image-list">
-    <img src="img/dine_menu_images/dine1.png" alt="Dinner Menu Page 1" width="100%">
-    <img src="img/dine_menu_images/dine2.png" alt="Dinner Menu Page 2" width="100%">
-    <img src="img/dine_menu_images/image_rest.png" alt="Dinner Menu Page 2" width="100%">
-    <img src="img/dine_menu_images/coming_soon.png" alt="Dinner Menu Page 10" width="100%">
-  </main>
-
+<body class="menu-doc">
+<header class="menu-top">
+  <a href="/" class="menu-back">&larr; Stello</a>
+  <a href="/"><img src="images/logo.png" alt="Stello home" class="menu-logo" width="900" height="374"></a>
+  <nav class="menu-switch" aria-label="Menus">
+    <a href="dine.html" aria-current="page">Dinner</a>
+    <a href="breakfast.html">Breakfast</a>
+  </nav>
+</header>
+<main class="image-list">
+  <picture><source type="image/avif" srcset="img/web/dine1.avif"><img src="img/web/dine1.jpg" alt="Stello dinner menu, cover" width="1294" height="2000" fetchpriority="high" decoding="async"></picture>
+  <picture><source type="image/avif" srcset="img/web/dine2.avif"><img src="img/web/dine2.jpg" alt="Stello dinner menu, page 2" width="1294" height="2000" loading="lazy" decoding="async"></picture>
+  <picture><source type="image/avif" srcset="img/web/image_rest.avif"><img src="img/web/image_rest.jpg" alt="Stello dinner menu, page 3" width="1400" height="1967" loading="lazy" decoding="async"></picture>
+  <picture><source type="image/avif" srcset="img/web/coming_soon.avif"><img src="img/web/coming_soon.jpg" alt="More dishes coming soon" width="1294" height="2000" loading="lazy" decoding="async"></picture>
+</main>
 </body>
 </html>
