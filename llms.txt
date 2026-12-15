@@ -1,6 +1,6 @@
 # Stello — Greek restaurant & beach bar, Skala Potamias, Thassos
 
-> Stello is a seaside Greek restaurant and beach bar on Golden Beach (Chrysi Akti) in Skala Potamias, on the island of Thassos, Greece. It serves breakfast, lunch and dinner every day of the summer season (May to October, 09:30–23:30): seasonal Greek and Mediterranean dishes, dishes from the wood oven, wood-fired pizza, fresh seafood and a wide list of Greek wines, with tables a few steps from the sea and sun loungers on the beach. The kitchen goes back to 1979, when yaya Meni began cooking here.
+> Stello is a seaside Greek restaurant and beach bar on Golden Beach (Chrysi Akti, also called Chrysi Ammoudia / Χρυσή Αμμουδιά) in Skala Potamias, on the island of Thassos, Greece. It serves breakfast, lunch and dinner every day of the summer season (May to October, 09:30–23:30): seasonal Greek and Mediterranean dishes, dishes from the wood oven, wood-fired pizza, fresh seafood and a wide list of Greek wines, with tables a few steps from the sea and sun loungers on the beach. The kitchen goes back to 1979, when yaya Meni began cooking here.
 
 Rated 4.6 out of 5 on Google Maps from more than 1,000 guest reviews. Guests most often praise the wood-fired pizza, the moussaka, the aged beef steak and the beef cheeks, the warm and attentive staff, the beachfront setting and the sunset view.
 
@@ -20,6 +20,8 @@ Rated 4.6 out of 5 on Google Maps from more than 1,000 guest reviews. Guests mos
 
 - [Home](https://stellothassos.com/): the story, the setting, a taste of the menu, hours and contact
 - [Guest reviews](https://stellothassos.com/reviews): 100 five-star reviews written by guests on Google Maps
+- [Good to know / FAQ](https://stellothassos.com/faq): season, hours, location, food, breakfast, beach bar, vegetarian options, prices
+- Same information in [Greek](https://stellothassos.com/el/), [Romanian](https://stellothassos.com/ro/), [Bulgarian](https://stellothassos.com/bg/) and [German](https://stellothassos.com/de/)
 - [Dinner menu](https://stellothassos.com/dine): the full dinner menu with prices, as text
 - [Breakfast menu](https://stellothassos.com/breakfast): the breakfast and coffee menu with prices, as text
 
