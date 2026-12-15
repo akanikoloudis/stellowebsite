@@ -83,3 +83,33 @@ body.menu-doc .image-list{max-width:760px;margin:1.5rem auto 3rem}
 body.menu-doc .image-list picture{display:contents}
 body.menu-doc .image-list img{border-radius:2px;box-shadow:0 1px 2px rgba(26,22,18,.06),0 8px 24px rgba(26,22,18,.08);background:#F2EEE3}
 @media(max-width:520px){.menu-back{display:none}.menu-top{grid-template-columns:auto 1fr}.menu-switch{gap:1rem}}
+
+/* ── Menu as text (dine, breakfast): the same menu, readable by screen readers, search and AI ── */
+.menu-text{max-width:760px;margin:0 auto 4rem;padding:0 1rem;font-family:'Helvetica Neue',Arial,sans-serif;color:#1A1612}
+.menu-text summary{
+  display:flex;align-items:center;justify-content:center;gap:.7rem;cursor:pointer;list-style:none;
+  padding:1rem;border:1px solid #E5DDD0;background:#fff;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(26,22,18,.7);
+  transition:border-color .3s,color .3s}
+.menu-text summary::-webkit-details-marker{display:none}
+.menu-text summary::after{content:'+';font-size:1rem;letter-spacing:0;color:#A0603A;transition:transform .3s}
+.menu-text details[open] summary::after{transform:rotate(45deg)}
+.menu-text summary:hover{border-color:#1A1612;color:#1A1612}
+.menu-text summary:focus-visible{outline:2px solid #A0603A;outline-offset:3px}
+.menu-text details[open]{background:#fff;box-shadow:0 1px 2px rgba(26,22,18,.06),0 8px 24px rgba(26,22,18,.08)}
+.menu-text details[open] summary{border-color:transparent;border-bottom-color:#E5DDD0}
+.mt-intro{padding:1.6rem 1.6rem 0;font-family:Georgia,serif;font-style:italic;font-size:1rem;line-height:1.6;color:rgba(26,22,18,.7);text-align:center}
+.mt-cols{columns:2;column-gap:2.4rem;padding:1.4rem 1.6rem .4rem}
+.mt-sec{break-inside:avoid;margin-bottom:1.8rem}
+.mt-sec h2{font-family:Georgia,serif;font-weight:400;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:#A0603A;margin:0 0 .7rem;padding-bottom:.5rem;border-bottom:1px solid #E5DDD0}
+.mt-sec ul{list-style:none;margin:0;padding:0}
+.mt-sec li{padding:.45rem 0}
+.mt-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.mt-name{font-family:Georgia,serif;font-size:1rem;line-height:1.3}
+.mt-price{font-family:Georgia,serif;font-size:.95rem;color:#A0603A;white-space:nowrap}
+.mt-desc{display:block;font-size:.8rem;line-height:1.45;color:rgba(26,22,18,.55);margin-top:.15rem;font-weight:300}
+.mt-tag{font-family:'Helvetica Neue',Arial,sans-serif;font-size:.6rem;letter-spacing:.08em;text-decoration:none;color:#6b7d4f;border:1px solid currentColor;border-radius:2px;padding:0 .25em;vertical-align:.15em}
+.mt-star{color:#A0603A;font-size:.8rem}
+.mt-frozen{color:rgba(26,22,18,.5)}
+.mt-note{padding:0 1.6rem 1.2rem;font-size:.74rem;line-height:1.6;color:rgba(26,22,18,.55);text-align:center}
+@media(max-width:600px){.mt-cols{columns:1;padding:1.2rem 1.1rem .2rem}.mt-intro{padding:1.3rem 1.1rem 0}.mt-note{padding:0 1.1rem 1rem}}

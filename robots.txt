@@ -1,0 +1,23 @@
+# Stello · Skala Potamias, Thassos
+# Every search engine and AI assistant is welcome to read this site.
+User-agent: *
+Allow: /
+
+# Named explicitly so there is no doubt: Google (Search, Gemini), OpenAI (ChatGPT),
+# Anthropic (Claude), Perplexity, Microsoft (Bing, Copilot), Apple (Siri, Apple Intelligence)
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://stellothassos.com/sitemap.xml
