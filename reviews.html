@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Reviews — Stello · Greek cuisine by the sea · Thassos</title>
+<meta name="description" content="One hundred five-star reviews of Stello, the seaside Greek restaurant on Thassos, as written by our guests on Google Maps."/>
+<meta name="theme-color" content="#F9F7EF"/>
+<meta property="og:type" content="restaurant"/>
+<meta property="og:title" content="Reviews — Stello · Thassos"/>
+<meta property="og:description" content="One hundred five-star reviews of Stello, as written by our guests on Google Maps."/>
+<meta property="og:image" content="https://stellothassos.com/media/hero-poster.jpg"/>
+<meta property="og:url" content="https://stellothassos.com/reviews"/>
+<link rel="canonical" href="https://stellothassos.com/reviews"/>
+<link rel="icon" type="image/svg+xml" href="images/logo.svg"/>
+<link rel="icon" type="image/png" href="images/logo.png"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=GFS+Didot&family=Jost:wght@300..500&display=swap" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Same tokens, type and components as the home page (index.html) */
+/* ─── TOKENS ───────────────────────────────────────────────── */
+:root{
+  --cream:  #F9F7EF;
+  --cream2: #F2EEE3;
+  --sand:   #E5DDD0;
+  --warm:   #C4A882;
+  --terra:  #A0603A;
+  --ink:    #1A1612;
+  --ink70:  rgba(26,22,18,.8);
+  --ink50:  rgba(26,22,18,.5);
+  --ink25:  rgba(26,22,18,.25);
+  --white:  #FFFFFF;
+  --serif:  'Cormorant',Georgia,serif;
+  --sans:   'Jost','Helvetica Neue',sans-serif;
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --ease-io:  cubic-bezier(.65,0,.35,1);
+  --edge: clamp(1.5rem,5vw,5rem);
+  --gut: clamp(1rem,2vw,1.8rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:350;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+img{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:contents}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:1000;background:var(--ink);color:var(--cream);padding:.7rem 1rem;font-size:.75rem;letter-spacing:.12em}
+.skip:focus{top:1rem}
+
+/* ─── NAV ──────────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:500;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:1.8rem var(--edge);
+  transition:padding .5s var(--ease-out),background-color .5s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+#nav.solid{
+  background:rgba(249,247,239,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  padding-top:1rem;padding-bottom:1rem;
+  border-bottom-color:var(--sand);
+}
+.nav-left,.nav-right{display:flex;align-items:center;gap:2.2rem}
+.nav-right{justify-content:flex-end}
+.nav-link{
+  position:relative;
+  font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink);
+  opacity:.8;
+  padding:.4rem 0;
+  transition:color .3s,opacity .3s;
+}
+.nav-link::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:currentColor;transform:scaleX(0);transform-origin:right;
+  transition:transform .45s var(--ease-out);
+}
+.nav-link:hover{opacity:1}
+.nav-link:hover::after,.nav-link[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.nav-link[aria-current]{opacity:1}
+.nav-logo{display:flex;align-items:center;justify-content:center}
+.nav-logo img{height:44px;width:auto;object-fit:contain}
+.nav-reserve{
+  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink);
+  border:1px solid var(--ink25);
+  padding:.65rem 1.3rem;
+  transition:border-color .3s,color .3s,background-color .3s,transform .15s;
+}
+.nav-reserve:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.nav-reserve:active{transform:scale(.97)}
+
+/* ─── BUTTONS ──────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
+  min-height:48px;
+  padding:.85rem 1.9rem;
+  font-family:var(--sans);font-weight:400;
+  font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;
+  border:1px solid transparent;
+  transition:background-color .3s,color .3s,border-color .3s,transform .15s var(--ease-out);
+}
+.btn:active{transform:scale(.97)}
+.btn-light{background:var(--cream);color:var(--ink)}
+.btn-light:hover{background:var(--white)}
+.btn-ghost{border-color:rgba(249,247,239,.5);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(249,247,239,.1)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{background:#3a312a}
+.btn-line{border-color:var(--ink25);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .3s var(--ease-out)}
+.btn:hover svg{transform:translateX(4px)}
+
+/* ─── SHARED ────────────────────────────────────────────────── */
+.section-label{
+  display:flex;align-items:center;gap:.9rem;
+  font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--terra);
+  margin-bottom:1.4rem;
+}
+.section-label::before{content:'';width:28px;height:1px;background:currentColor;opacity:.6}
+.section-label b{font-weight:400;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;text-transform:none}
+.js .rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);
+}
+.js .rv.on{opacity:1;transform:none}
+.text-link{
+  display:inline-flex;align-items:center;gap:.8rem;
+  font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink);
+  padding:.6rem 0;
+  background:linear-gradient(var(--ink),var(--ink)) left bottom/0 1px no-repeat,
+             linear-gradient(var(--sand),var(--sand)) left bottom/100% 1px no-repeat;
+  transition:background-size .5s var(--ease-out);
+}
+.text-link:hover{background-size:100% 1px,100% 1px}
+.text-link svg{width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2;transition:transform .3s var(--ease-out)}
+.text-link:hover svg{transform:translateX(4px)}
+.stars{
+  display:block;width:85px;height:14px;background:var(--terra);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6.1 3.3 1.3-6.7-5-4.7 6.8-.8z'/%3E%3C/svg%3E") left center/17px 14px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6.1 3.3 1.3-6.7-5-4.7 6.8-.8z'/%3E%3C/svg%3E") left center/17px 14px repeat-x;
+}
+
+/* ─── HEAD — the words on the left, the sea in the same arch as the home page ─── */
+.rev-head{
+  max-width:1360px;margin:0 auto;
+  padding:clamp(8rem,12vw,11rem) var(--edge) clamp(3.5rem,6vw,5.5rem);
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2vw,2rem);align-items:end;
+}
+.rev-intro{grid-column:1/8;padding-bottom:.4rem}
+.rev-intro h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,7vw,6.4rem);line-height:.95}
+.rev-intro h1 em{font-style:italic;color:var(--terra);display:block}
+.rev-intro p{font-size:1.06rem;line-height:1.85;color:var(--ink70);max-width:44ch;margin-top:2rem}
+.rev-arch{grid-column:9/13;aspect-ratio:3/4;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--sand)}
+.rev-arch img{object-position:38% 50%;transition:transform 1.2s var(--ease-out)}
+.rev-arch:hover img{transform:scale(1.03)}
+.rev-score{
+  grid-column:1/-1;
+  margin-top:clamp(2.5rem,5vw,4rem);padding-top:1.8rem;
+  border-top:1px solid var(--sand);
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap;
+}
+.score{display:flex;align-items:center;gap:1.5rem}
+.score-num{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(3.8rem,6vw,5rem);line-height:.85;
+  color:var(--terra);letter-spacing:-.02em;
+  font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;
+}
+.score-meta{display:flex;flex-direction:column;gap:.5rem}
+.score-meta b{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.2}
+.score-meta small{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink50)}
+
+/* ─── ONE LINE, LARGE ───────────────────────────────────────── */
+.rev-quote{max-width:1100px;margin:0 auto;padding:clamp(1rem,3vw,2.5rem) var(--edge) clamp(5rem,9vw,8rem);text-align:center}
+.rev-quote blockquote{
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(2rem,4.4vw,3.9rem);line-height:1.12;text-wrap:balance;
+}
+.rev-quote blockquote span{color:var(--terra)}
+.rev-quote cite{
+  display:block;margin-top:1.8rem;
+  font-style:normal;font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink50);
+}
+
+/* ─── THE WALL ──────────────────────────────────────────────── */
+#wall-sec{max-width:1360px;margin:0 auto;padding:0 var(--edge) clamp(5rem,9vw,8rem)}
+.wall-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(2.2rem,4vw,3.5rem)}
+.wall-head h2{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.6rem);font-weight:300;line-height:1}
+.wall-head h2 em{font-style:italic}
+.wall{columns:3;column-gap:var(--gut)}
+.wall.cols{columns:auto;display:flex;align-items:flex-start;gap:var(--gut)}
+.wall .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gut)}
+.rvw{
+  break-inside:avoid;
+  background:var(--white);
+  padding:1.7rem 1.6rem 1.25rem;
+  margin-bottom:var(--gut);
+  box-shadow:0 2px 3px rgba(26,22,18,.05),0 24px 40px -28px rgba(60,40,20,.3);
+}
+.wall.cols .rvw{margin-bottom:0}
+.js .wall.cols .rvw{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.js .wall.cols .rvw.on{opacity:1;transform:none}
+.rvw-text{font-size:.98rem;line-height:1.75;color:var(--ink70);margin-top:1.15rem;overflow-wrap:anywhere}
+.rvw--quote .rvw-text{font-family:var(--serif);font-size:1.45rem;line-height:1.3;color:var(--ink)}
+.js .rvw-text.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;line-clamp:9;overflow:hidden}
+.rvw-more{
+  display:none;margin-top:.7rem;padding:.4rem 0;
+  font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+.js .rvw-more{display:inline-block}
+.rvw-more:hover{border-bottom-color:currentColor}
+.rvw-by{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  margin-top:1.3rem;padding-top:.95rem;border-top:1px solid var(--sand);
+}
+.rvw-name{font-family:var(--serif);font-style:italic;font-size:1.22rem;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.rvw-src{font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink50);white-space:nowrap}
+.wall-foot{margin-top:clamp(2.5rem,5vw,4rem);display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-align:center}
+.wall-count{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink70);font-variant-numeric:lining-nums}
+.wall-note{font-size:.8rem;line-height:1.7;color:var(--ink50);max-width:56ch}
+#more[hidden]{display:none}
+
+/* ─── VISIT (dark close) ─────────────────────────────────────── */
+.visit{background:var(--ink);color:var(--cream)}
+#book{
+  padding:clamp(6rem,11vw,10rem) var(--edge) clamp(4rem,7vw,6rem);
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:6vw;
+  align-items:end;
+  max-width:1360px;margin:0 auto;
+}
+#book .section-label{color:var(--warm)}
+.book-text h2{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6.5vw,6rem);
+  font-weight:300;
+  line-height:.95;
+  margin-bottom:1.8rem;
+}
+.book-text h2 em{font-style:italic;color:var(--warm)}
+.book-text p{font-size:1.05rem;line-height:1.85;color:rgba(249,247,239,.72);margin-bottom:2.6rem;max-width:420px}
+.book-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.visit .btn-light:hover{background:var(--white)}
+.visit .btn-ghost{border-color:rgba(249,247,239,.3)}
+.book-details{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
+.bd{padding:1.6rem 0;border-top:1px solid rgba(249,247,239,.16)}
+.bd-label{
+  display:block;
+  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--warm);
+  margin-bottom:.7rem;
+}
+.bd-val{font-family:var(--serif);font-size:1.6rem;font-weight:300;line-height:1.25}
+.bd-val a{transition:color .3s}
+.bd-val a:hover{color:var(--warm)}
+
+footer{
+  padding:2.5rem max(var(--edge),calc((100vw - 1360px)/2 + var(--edge))) 2.2rem;
+  box-shadow:inset 0 1px rgba(249,247,239,.16);
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem 3rem;
+}
+.f-logo img{height:58px;width:auto;object-fit:contain}
+.f-links,.f-social{display:flex;flex-wrap:wrap;gap:.2rem 2rem}
+.f-links{justify-content:center}
+.f-links a,.f-social a{
+  font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(249,247,239,.6);
+  padding:.7rem 0;
+  transition:color .3s;
+}
+.f-links a:hover,.f-social a:hover,.f-links a[aria-current]{color:var(--cream)}
+.footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.6rem;border-top:1px solid rgba(249,247,239,.08)}
+.footer-bottom p{font-size:.72rem;letter-spacing:.08em;color:rgba(249,247,239,.45)}
+
+/* ─── MOBILE ACTION BAR ──────────────────────────────────────── */
+.mbar{display:none}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:1080px){
+  .wall{columns:2}
+}
+@media(max-width:860px){
+  #nav{grid-template-columns:1fr auto 1fr;padding:1.1rem 1.25rem}
+  #nav.solid{padding-top:.7rem;padding-bottom:.7rem}
+  .nav-left{display:none}
+  .nav-logo{grid-column:2}
+  .nav-logo img{height:36px}
+  .nav-right{display:none}
+  .rev-head{grid-template-columns:1fr;padding-top:7rem}
+  .rev-intro{grid-column:1}
+  .rev-arch{grid-column:1;width:64%;justify-self:end;margin-top:2.5rem}
+  .rev-score{grid-column:1}
+  #book{grid-template-columns:1fr;gap:3rem;align-items:start}
+  footer{grid-template-columns:1fr;gap:1rem}
+  .bd-val{font-size:1.3rem}
+  .book-details{column-gap:1.5rem}
+  .f-links{justify-content:flex-start}
+  .book-btns{flex-direction:column}
+  footer.visit{padding-bottom:6rem}
+  .mbar{
+    display:grid;grid-template-columns:1fr 1fr;
+    position:fixed;left:0;right:0;bottom:0;z-index:400;
+    padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));
+    gap:.6rem;
+    background:rgba(249,247,239,.94);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--sand);
+    transform:translateY(110%);
+    transition:transform .45s var(--ease-out);
+  }
+  .mbar.show{transform:none}
+}
+@media(max-width:640px){
+  .wall{columns:1}
+  .rvw{padding:1.5rem 1.3rem 1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv,.js .wall.cols .rvw{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#wall-sec">Skip to the reviews</a>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════ -->
+<nav id="nav" aria-label="Main">
+  <div class="nav-left">
+    <a href="/" class="nav-link">Home</a>
+    <a href="dine.html" class="nav-link">Menu</a>
+  </div>
+  <a href="/" class="nav-logo" aria-label="Stello home"><img src="images/logo.svg" alt="Stello" width="1096" height="456"/></a>
+  <div class="nav-right">
+    <a href="reviews" class="nav-link" aria-current="page">Reviews</a>
+    <a href="#book" class="nav-reserve">Reserve</a>
+  </div>
+</nav>
+
+<main>
+<!-- ═══ HEAD ══════════════════════════════════════════════════ -->
+<header class="rev-head">
+  <div class="rev-intro rv">
+    <span class="section-label">Guest book</span>
+    <h1>One hundred <em>kind words.</em></h1>
+    <p>Written by our guests on Google Maps after long lunches, beach days and dinners by the water, and shown here exactly as they left them. Thank you for every one.</p>
+  </div>
+  <div class="rev-arch rv">
+    <picture>
+      <source type="image/avif" srcset="images/web/sunset-800.avif 800w, images/web/sunset-1600.avif 1600w" sizes="(max-width:860px) 60vw, 30vw"/>
+      <img src="images/web/sunset-800.jpg" srcset="images/web/sunset-800.jpg 800w, images/web/sunset-1600.jpg 1600w" sizes="(max-width:860px) 60vw, 30vw" width="800" height="600" alt="A toast on the sand at Stello as the sun sets behind the lanterns" fetchpriority="high" decoding="async"/>
+    </picture>
+  </div>
+  <div class="rev-score rv">
+    <div class="score">
+      <span class="score-num">4.6</span>
+      <div class="score-meta">
+        <b>out of five on Google</b>
+        <small>From 1,078 reviews</small>
+      </div>
+    </div>
+    <a class="text-link" href="https://maps.google.com/?cid=16466667354464664005" target="_blank" rel="noopener">
+      Read them all on Google Maps
+      <svg viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6"/><polyline points="14,1 20,6 14,11"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- ═══ ONE LINE ══════════════════════════════════════════════ -->
+<section class="rev-quote rv" aria-label="A guest's words">
+  <blockquote>“You’ll arrive as a guest, and leave feeling like <span>part of the family.</span>”</blockquote>
+  <cite>Marios Kalampokis · on Google</cite>
+</section>
+
+<!-- ═══ THE WALL ══════════════════════════════════════════════ -->
+<section id="wall-sec" aria-labelledby="wall-h">
+  <div class="wall-head rv">
+    <div>
+      <span class="section-label"><b>100</b> Five-star reviews</span>
+      <h2 id="wall-h">In their <em>own words</em></h2>
+    </div>
+  </div>
+
+  <div class="wall" id="wall">
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">A Hidden Gem by the Sea – An Unforgettable Experience in Thassos!<br>I don’t usually write reviews, but this place absolutely deserves it. The owner put their heart and soul into creating this beachside haven in Thassos, and it shows in every single detail.<br>From the moment you arrive, you’re welcomed like family.<br>The food is out of this world fresh, local ingredients turned into traditional Greek dishes with a modern twist. Every bite tells a story. And the cocktails? Let’s just say you’ll be ordering another round!<br>The atmosphere is relaxed, authentic, and full of good vibes exactly what a beach restaurant should be. Whether you're coming for lunch after a swim, a romantic dinner, or just drinks with friends, this spot delivers every single time.<br>If you're in Thassos, this place is a must-visit. You’ll arrive as a guest, and leave feeling like part of the family.</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Marios Kalampokis</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Place where you will return. Amazing food, staff and regular prices. Special thank to sweet Vassia who was wonderful and very kind ❤️</p><div class="rvw-by"><span class="rvw-name">Margareta Nikolov</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Absolutely outstanding! Without a doubt the best restaurant we found in Thasos. Every dish was fresh, full of flavor, and beautifully presented. The service was warm, attentive, and made us feel welcome from the moment we arrived. The atmosphere was perfect and made the whole experience even more special. If you’re visiting Thasos, this is a place you simply cannot miss. We’ll definitely be coming back on our next trip. Highly recommended! We visited during the day for the beach, which had amazing snacks and for our dinner the next day!</p><div class="rvw-by"><span class="rvw-name">Melina Athymariti</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">What a stunning taverna, right by the sea, food is incredible - staff all amazing &amp; special mention to Vasia! 2 main meals of beef cheek risotto &amp; pork gyros plate, litre of house wine &amp; bottle of water €45 - what’s not to like! We went back for lunch today &amp; was just as amazing. Rarely go to the same restaurant twice but we will be going again!</p><div class="rvw-by"><span class="rvw-name">Sara Browne</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The staff was very kind and helpful. We had moussaka, pizza and pasta — they were the most delicious we’ve ever tried.</p><div class="rvw-by"><span class="rvw-name">Maja Nasevska</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">One of the highlights of our trip to Thasos. The food was fresh and full of flavour, served quickly and without any fuss, and the whole place has a relaxed, welcoming feel. What really made the evening was our waitress, Vasia — she was warm, patient, and made great recommendations, and she was wonderful with our kid. That kind of service turns a good meal into a memorable one. We’ll definitely be back. Highly recommended!</p><div class="rvw-by"><span class="rvw-name">Yuliyan Dekov</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The perfect beach bar and restaurant, excellent food, and the best was the extraordinary attitude of the waitress, who provided the best service!<br>Thank you for making our vacation so nice 😊</p><div class="rvw-by"><span class="rvw-name">Marina Angelova</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Visited here twice in the evening and once during lunch, and everytime was really special. We've tried a bit of everything and can honestly say you won't go wrong with whatever you decide to order.<br>The interior is beautiful, as is the view from the restaurant. The staff is very friendly and personal, even when the night is busy and lines are outside the restaurant.<br>Big, BIG recommendation is the aged beef steak. Can honestly say I haven't had a better steak anywhere which was a nice surprise!</p><div class="rvw-by"><span class="rvw-name">Roy Michael</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Absolutely wonderful experience at Stello Restaurant! The food was delicious, beautifully prepared, and full of flavor. Everything we tried was fresh and truly amazing. The atmosphere was lovely, and the staff were incredibly friendly, welcoming, and attentive.<br>You can really feel the passion and care in every detail. Stello is definitely one of the best places to eat in Thassos, and we will happily come back every time we visit the island. Highly recommended! ❤️🍽️</p><div class="rvw-by"><span class="rvw-name">Delia Ioana Ganga</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Excellent pizza and impeccable service! A special 10+ stars to Albert, who was incredibly attentive, prompt, and helpful — he truly made my experience at Stello Paradise exceptional!</p><div class="rvw-by"><span class="rvw-name">Luminita Cojocaru</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">Wonderful ambiance, wonderful service. We came for the wood-fired pizza and stayed for everything else — every dish was outstanding. The oven-baked lamb was succulent, and the green salad with sun-dried tomatoes and figs was a highlight. Our host Vasia looked after every detail. A must-visit in Skala Potamias.<br>2 nd Day<br>We returned once again this evening to Stello Restaurant. Our host, Cihat, was extremely kind and attentive throughout dinner. The salmon and the oven-cooked lamb were both delicious, and the green salad with grated cheese, sesame and balsamic dressing remains our favourite salad in the house. Eating this well brings a kind of happiness that is beyond comparison. Cihat was so gracious that we all left the restaurant smiling.</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Caglayan Altinok</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Nicely decorated! I got in because the pizza was smelling so good! And it was a good experience. Really enjoyed eating here. I also liked the aged beef steak!</p><div class="rvw-by"><span class="rvw-name">Alex</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">I had a wonderful experience at Stlello. The atmosphere feels both welcoming and refined, and you can tell there’s real care behind everything. The team is attentive without being intrusive, and there’s a sense of detail that makes the whole visit special. It’s the kind of place where you immediately feel at ease, whether you’re there for a casual evening or a more celebratory occasion. A spot I’ll definitely be returning to and recommending.</p><div class="rvw-by"><span class="rvw-name">Christos Raftogiannis</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Stello is a true standout in Thasos — beautifully designed, with a creative menu full of fresh, local flavors. Every dish was perfectly executed, and the service was warm and professional. A must-visit for anyone looking for a refined yet relaxed dining experience on the island.</p><div class="rvw-by"><span class="rvw-name">Vasileios Tsilimpis</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The perfectly baked pizzas were damn delicious. A special thanks to our server, Jehad, who provided outstanding service and a wonderfully welcoming attitude. Highly recommend!</p><div class="rvw-by"><span class="rvw-name">Yavor Rusev</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Amazing restaurant! The atmosphere is so relaxing, with the sea just a few steps away. The portions were generous, the ingredients fresh, and the service was warm and welcoming. I’ll definitely be coming back and highly recommend it to anyone visiting the island!</p><div class="rvw-by"><span class="rvw-name">Katerina Har</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The food was absolutely delicious, and the staff were amazing, especially Vasia, a lovely and kind girl who served us with such warmth and genuine care. She made us feel truly welcome.</p><div class="rvw-by"><span class="rvw-name">Raluca Apostol</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">We are so happy that we found Stello Restaurant Thassos! We had delicious food every time we visited, and the whole place has such a wonderful atmosphere.<br>I would especially highlight the orange chicken, which was incredibly juicy and perfectly cooked. The Thassos pizza was also absolutely delicious, and the feta cheese on it deserves a special mention – it was simply amazing! For dessert, we tried the half-baked cookie with ice cream, which was the perfect way to finish our meal. Vasia recommended it to us, and I definitely don't regret taking her advice because it was truly delicious!<br>The restaurant itself is also very charming and atmospheric. There is pleasant music playing while you eat, and you can even hear the sound of the sea in the background. Together, it creates such a relaxing and special atmosphere.<br>The welcome was always very warm and friendly. The owner was always smiling and greeted us so kindly every time we visited. I would especially like to mention our waitress, Vasia, who was incredibly kind and attentive to us on every visit. We had some really nice conversations with her, and she always asked how we enjoyed the food. You could really feel that she genuinely cared about the guests having a great experience.<br>We are really happy that we discovered this restaurant. I wholeheartedly recommend it to everyone, and if I ever come back to Thassos, I will definitely return! 🩵</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Bence Kovács</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">We had one of the best pizzas we've ever eaten at Stello Paradise in Thassos!<br>The pizza was absolutely delicious, but the crust deserves a special mention. It was so amazing that we would have happily eaten the crust by itself. It was perfectly crispy on the outside and soft, fluffy, and airy on the inside.<br>We were also impressed by how fast the service was. I don't think we even waited 10 minutes for our food to arrive!<br>Our little son ate two slices, which made us so happy because he's usually quite picky with pizza.<br>Thank you for such a wonderful meal and a great experience. We will definitely come back and highly recommend this place!</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Emma Lisa</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The food was delicious! The ambiance was great. What else would you want. We were helped by Cihat. Super nice guy. We sang together 😁. Loved it! Thank you Cihat.</p><div class="rvw-by"><span class="rvw-name">sem ozkan</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">We visited Stello Restaurant based on a recommendation, and it exceeded our expectations. The food was excellent, the atmosphere was wonderful, and the pizzas were absolutely amazing. Don’t miss the spinach salad either!<br>What really made our experience special was Fabio. He was incredibly friendly, professional, and attentive. When we returned the next day, he remembered our names and even how we liked our wine. He brought us ice without us even asking.<br>Outstanding service and a truly memorable experience. We will definitely be back. A special thank you to Fabio!</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">denizcangunhan</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Most delicious restaurant in the area! Pizza, pasta, mousaka- everything was amazing! I am sorry that we found it on the last day. Also, the prices are reasonable. Recommended!</p><div class="rvw-by"><span class="rvw-name">Marinella Shevkenova</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">What an amazing restaurant!! The cozy and charming atmosphere made us feel right at home from the moment we walked in. Every dish we tried was absolutely delicious, full of flavor and clearly made with care. The service was quick and the staff were genuinely polite and supportive, always ready to help with a smile. Overall, we had a truly wonderful dining experience at one of the island’s most iconic spots. Highly recommended!</p><div class="rvw-by"><span class="rvw-name">Chris Karatsiwlis</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We’ve been coming here for the last 4 years and every year it gets better and better. The food was the best we’d had in Thassos. Everything is so delicious. You musn’t miss this place if you’re in Thassos. The staff is lovely and I would like to specifically thank Cihat for his interest.</p><div class="rvw-by"><span class="rvw-name">Berfu Balkaner</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The place looks very nice. Right at the beach. Quick service and delicious warm food. Pizza was really good. Vasia the waitress was very kind and helpful.</p><div class="rvw-by"><span class="rvw-name">Tamara</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">People say pizza is only good in Italy, but they probably never tried pizza and cheese balls at Stello! Amazing pizzas, amazing staff, and atmosphere. We eat here every year when we go to Thasos (this is our 3rd visit).</p><div class="rvw-by"><span class="rvw-name">Milos Zdravkovic</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Everyone was so friendly and welcoming, and Vasia especially took great care of us. We tried the calamari, pasta, and Margherita pizza, and everything was absolutely delicious.</p><div class="rvw-by"><span class="rvw-name">Buse Ceren Danış</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">An absolutely amazing experience from start to finish! The restaurant is beautiful, the atmosphere is warm and welcoming, and the service was truly outstanding.<br>A special thank you to the hostess at the entrance, who greeted us with such a warm smile and genuine kindness. She made us feel welcome from the very first moment.<br>The food was simply incredible. Every dish was delicious, but the carbonara was hands down the best I’ve ever had! The portions were also huge, which made the experience even better.</p><div class="rvw-by"><span class="rvw-name">Viki Zoneva</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We had the most wonderful experience at Stello Paradise! ❤️ The staff went above and beyond to help us organize a beautiful birthday celebration for our son and we truly appreciate all their help and attention to details. The food was absolutely delicious, and the atmosphere was perfect. Thank you for making David’s birthday so special! We will definitely be back! ❤️</p><div class="rvw-by"><span class="rvw-name">Isabelle Franche</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We had a wonderful experience at this tavern! The food was delicious, and the atmosphere was very welcoming. A special thank you to Vasia for her excellent service. Highly recommend!</p><div class="rvw-by"><span class="rvw-name">Cristina Georgiana Dobra</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We've just got home from our latest holiday from Thassos and I can tell you that these guys running the Stello Restaurant and their beach are the best! If you want to spend your day by enjoying the sun and the sea and not worrying about anything else, this place has everything. We were treated like kings. We must mention Eleni, who made our stay unforgettable! We'll be back next year for sure! Zoltan, Mónika and the girls</p><div class="rvw-by"><span class="rvw-name">Zoltán Kiss</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">For me this was the best service on the island. Food is delicious and the beach is nice. Keep up the good work and thank you</p><div class="rvw-by"><span class="rvw-name">Radu Olaru</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">This is my second time spending a holiday in Scala Potamia with my child, and this restaurant remains our favorite place for dinner. I honestly haven't had better pizza anywhere, and the pasta is excellent as well. Everything is absolutely delicious.<br>I also really appreciate the high standards of hygiene. The tables are always disinfected with alcohol before being set, and the glasses are always spotless, which unfortunately isn't the case in many other places, even though it should be standard.<br>It can get quite busy, but the hostess at the entrance is very efficient and always finds you a table as soon as one becomes available. The entire staff is friendly, attentive, and welcoming, the prices are reasonable, and I highly recommend this place.</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">marijana matovic</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We came across this restaurant on the beach when in Chrisi Atki. We enjoyed the atmosphere and summer vibes.<br>The menu is so well balanced and you can choose from chicken, pork, beef, lamb, fish or seafood.<br>The Valeriana salad is amazing, really surprised us. We totally recommend the lamb and the musaka, perfectly cooked.<br>And for the dissert, the hot biscuit with icecream is delicious.<br>We will surely return here when in Thassos!</p><div class="rvw-by"><span class="rvw-name">Vedinas Naomi</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Amazing restaurant,<br>Sotiris is an amazing waiter, he needs a raise, we got the best experience in our life.<br>The food was awesome and the drinks were perfect.</p><div class="rvw-by"><span class="rvw-name">Monika Nikolova</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Amazing experience. We had pizzas, ribeye steak, and Greek salad — everything was delicious. The ribeye was cooked perfectly and full of flavor. The Greek salad was especially great, with capers adding a really nice touch. The pita bread was also excellent and definitely worth trying. Special thanks to Cihat for being so attentive, friendly, and welcoming. Great hospitality. We’re really happy we came here and would definitely recommend it.</p><div class="rvw-by"><span class="rvw-name">Arslan Bahadır</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The best pizza I’ve had in recent years. The attentiveness and warmth of Fabian, the waiter who served us, made our experience twice as enjoyable.</p><div class="rvw-by"><span class="rvw-name">Tolga Yaman</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">I met the most friendly and welcoming personnel. The restaurant offers nice bread and pizzas as they cook on oven. The atmosphere is cosy and beautiful. The food is very delicious. I was immediately served, no waiting and no awkward situations. Sotiris offered me good fish even when "the catch of the day was already not available". I am very grateful for the welcoming attitute, good advices by Sokratis and immediate attention from Hristos when Sotiris was not around. Glad that I met them and they managed to organize unpretending but well remembered birthday of my wife. The managers paid special attention and made a nice surprise together with the personnel, a homemade super delicious birthday cake. Thank you for the kind attitude and wonderful evenings.</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Vladislav Yordanov</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Absolutely wonderful restaurant! The food was not only beautifully presented, but also incredibly delicious, and the prices were very reasonable. The staff were professional, friendly, and very attentive, and the service was quick. The atmosphere was warm, relaxing, and very pleasant.<br>We truly enjoyed our experience and would definitely come back. Highly recommended — you won’t regret visiting this place! ❤️</p><div class="rvw-by"><span class="rvw-name">Tijana Radic</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">One of the best places for dinner — the waiters are lovely and the food is delicious.<br>Thanks to Alex for the hospitality.<br>We will definitely come back!!</p><div class="rvw-by"><span class="rvw-name">Ivayla Emiliyanova</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The Greek pizza's here are really good! I had the mushroom, olives &amp; Peppers 🍕.<br>Can't go wrong with cheese starter seen in photo.<br>The views here are gorgeous, I would say this is a romantic place to eat (if you are at the front on the beach- even better)!!<br>The decor is different to the rest of places to eat in this part of Skala.</p><div class="rvw-by"><span class="rvw-name">Sioned Williams</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We had great time in this beautiful and very traditional greek restaurant, the food was very tasty and the waiter Sotir was amazing and very welcoming person!</p><div class="rvw-by"><span class="rvw-name">Liridon Miftaraj</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The pizza is the absolute highlight! Sotiris was very kind, nice, understanding and amazing to talk to! The wine was also decent for the price range! Totally recommend to anyone to try and enjoy their time, you're on vacation!</p><div class="rvw-by"><span class="rvw-name">Georgi Trifonov</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">It's a very popular place in the evening. We visited in the second half of September and didn't have a reservation. The waiters were very friendly. They took our order within five minutes of sitting down, and it was brought to us within 10 minutes. Everything was delicious. The pizza had soft, tasty dough. The salad was also delicious and filling.<br>I can add that the restroom was clean and had everything we needed. Recommend ❤️</p><div class="rvw-by"><span class="rvw-name">Elenchik K</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We had caesar’s salad and feta mous sauce and it was awesome. The ambience was perfect and the staff was so helpful about choices ❤️</p><div class="rvw-by"><span class="rvw-name">Ahmet Aydın</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">Stello Restaurant in Skala Potamia and the wonderful people there made our holiday unforgettable.<br>First of all, we met a fantastic team ready to help with anything we needed.<br>We particularly bonded with Vasia, an incredibly hardworking young woman.<br>She made our holiday even better with her attitude and her impeccable, prompt service.<br>The food was excellent, and the drinks were always ice-cold.<br>We are grateful that there are still such wonderful people who work so hard.<br>Vasia, we wish you great success in life and in all your future endeavors. We wholeheartedly recommend the beach and Stello Restaurant!<br>We will return to Stello Restaurant whenever we visit Skala Potamia, Thassos!</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Loredana Grama</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">This restaurant was the first love of mine in Thassos. Truly beautiful. Especially the service and treatment from the manager Socrates.</p><div class="rvw-by"><span class="rvw-name">anagardi1</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">This was our second visit, and once again we had a wonderful experience. The food was delicious, the atmosphere was lovely, and the service was excellent. A special thanks to Alper, who took great care of us throughout our meal. He was very friendly, attentive, and professional, and made our experience even more enjoyable. We’ll definitely be coming back!</p><div class="rvw-by"><span class="rvw-name">Bugrahan Akkok</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Excellent food selection, reliable service, very serious wine selection from several regions of Greece, especially Crete. Good option for lunch and dinner as well. If you are interested, and wish to give a try, ask for Vasia! Professional sevice, fast, reliable, enjoyable.</p><div class="rvw-by"><span class="rvw-name">Nick Langa</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">I visited the beach twice. Eleni was super friendly and helpful! She really made me feel welcome and taken care of ❤️❤️Thanks a lot, Eleni! Also, the pizza is the best ever at the beach!</p><div class="rvw-by"><span class="rvw-name">Gamze Ekuklu</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We had amazing time with my wife and friends which we entirely enjoyed delicious food. Alper was so friendly and professional who served and assisted us. Thank you for such great evening! Find Alper and don’t think the rest. We are definitely coming back 🤌</p><div class="rvw-by"><span class="rvw-name">Tunc E</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Great place, the food is delicious, the beach zone is super nice with comfortable sunbeds. Service is excellent, especially the girl Vasia. We will definitely come again.</p><div class="rvw-by"><span class="rvw-name">Катерина Иванова</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text clamp">During our vacation on Thassos Island, we had a great family dinner at Restaurant Stello.<br>We tried the pizza, and it was really excellent — tasty, fresh, and exactly what we were hoping for. The atmosphere was relaxed and pleasant, making the evening very enjoyable.<br>What made the experience even better was Mr. Cihat. He was genuinely friendly, attentive, and made us feel very welcome. He even spoke a little Macedonian with us, which was a very nice surprise and added a personal touch to our visit.<br>A great place with good food and excellent service. Thank you, Mr. Cihat!</p><button class="rvw-more" type="button" aria-expanded="false">Read more</button><div class="rvw-by"><span class="rvw-name">Ivica Kuzmanovski</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">On our first day at thassos we ate here and after that we wouldn't want to try any other restaurant. We went trough the menu and all the food was excellent. The atmosphere and the music were exceptional. We are so grateful for Vasia's kindness. Her service was a big part of what made our experience so enjoyable.</p><div class="rvw-by"><span class="rvw-name">Csaba Tarnai</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Very tasty food, pleasant atmosphere, and Vasia was very kind and attentive to us. We repeated the experience of tasting the dishes three nights in a row and did not regret it.</p><div class="rvw-by"><span class="rvw-name">Micromao_RBLP</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">This was our choice for dinner, and it was fantastic! The pizzas and appetizers were extremely delicious. we absolutely loved the Thassos Pizza and the phyllo rolls. Their wine selection was also superb.<br>A special thanks to Ms. Vasya and Mr. Alper for their great recommendations and hospitality!</p><div class="rvw-by"><span class="rvw-name">Alp Tarcan</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Everything was more than great! From all beach bars on Thassos, this is my favorite place! Vasia is very friendly, the service is good and very fast. I definitely recommend.</p><div class="rvw-by"><span class="rvw-name">Balan Valentin</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The restaurant was wonderful. The plates and presentations are very original. We tried pizza, pasta, salade and beef. The sauces were very delicious. They are pizza ovens, but I prefer pasta.<br>And many thanks to Vasia for her kindness, friendly approach, and recommendations.</p><div class="rvw-by"><span class="rvw-name">Bilgesu Akkaya</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">This place is amazing and it has great and very tasty food! The location looks very cozy and we had a great time. We had dinner here and the second day we came to the beach bar. The service was great and Vascia, the waitress was really nice. Thanks and we will be back! We recommend this place!</p><div class="rvw-by"><span class="rvw-name">Adelina Bianca Cozma</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Everything was absolutely awesome, best pizza ever, atmosphere was so nice.<br>Vasia was so kind and really helpful.<br>Sure we will come again.<br>Thanks a lot!!</p><div class="rvw-by"><span class="rvw-name">Miloš Líška</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Looks like a bakery where bread and pizzas are made.<br>We had a pizza margherita which had somehow of Napoli taste.<br>Homemade pork gyros which was something I never encountered before, but it was good and belly pork bites.<br>Food was amazing. Service, music, atmosphere, all were great and I highly recommend this place.<br>It’s 100-150m away from Old port parking lot so it was fine from parking point of view.</p><div class="rvw-by"><span class="rvw-name">Ionut Stancu</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We had such a lovely time! The pizza was simply amazing, and Cihad’s warm hospitality made everything even better. Love from Ipek.</p><div class="rvw-by"><span class="rvw-name">Tayfun SENGULER</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We’ve been coming to this restaurant for the past two years and absolutely love it. Everything we’ve tried has been delicious! Alper is always so friendly and helpful, and gives us great recommendations on what to order. Definitely try the eggplant appetizer, it’s amazing!</p><div class="rvw-by"><span class="rvw-name">Elif Y</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">A wonderful spot with fantastic food and top-notch service. A special shout-out to Mr. Cihat, who greeted us with genuine friendliness and warmth. We were delightfully surprised when he spoke a bit of Bulgarian with us—such a thoughtful touch that truly made our day. Highly recommended!</p><div class="rvw-by"><span class="rvw-name">Angel Lazarov</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We didn’t have to book in advance, the food was amazing, especially the shrimp pasta. Vasia was a great server, extremely kind and helpful ❤️</p><div class="rvw-by"><span class="rvw-name">Sofia Imenova</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">This place has always had a reputation of being the best place to eat pizza. And when me and my family decided to eat here, we were absolutley amazed by the quality, atmosphere and the wonderful service by the staff. The manager himself, Socrates, was exeotionally attentive and kind. This place has forever made my Thassos experience all the more magical! I absolutley recommend eating here!</p><div class="rvw-by"><span class="rvw-name">Zoran Angelov</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">This is the best food I had at a tavern in all of Thasos and I've seen quite a few others. Ok prices and also a great view. All the staff were very friendly.</p><div class="rvw-by"><span class="rvw-name">Victor Hudici</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">One of the best restaurants in the area! Delicious food, superb atmosphere and Vasia, our waiter, was very friendly and helpful! We're coming back almost daily during our holidays in Thassos!</p><div class="rvw-by"><span class="rvw-name">Totilca Anda</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The food was amazing! It is our second time at this restaurant and I totally recommend it, the atmosphere at night it's very cozy and the platings are just beautiful. Markela was our waitress and she was very caring, always making sure everything is okay :).</p><div class="rvw-by"><span class="rvw-name">Alexandra Cretu</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">wonderful place, with many food options (pasta, pizza, salads, meat etc.).<br>They have the best pizza around!<br>Staff is extremely polite, fast with delivering orders.</p><div class="rvw-by"><span class="rvw-name">Zoki Gjuzelov</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The most beautiful restaurant with the most beautiful beach on Thassos. The cocktails are amazing, the atmosphere is incredible, and the staff are wonderful. Their professionalism and hospitality are truly exceptional. Highly recommended ❤️ Special love to Alex, Sotiris, Christos, and Nikos ❤️</p><div class="rvw-by"><span class="rvw-name">Milica Golubović</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">An unforgettable experience at the tavern in Skala Potamia! The atmosphere was fantastic, and Vasia was incredibly attentive and friendly.</p><div class="rvw-by"><span class="rvw-name">Gabriel</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Must visit restaurant. Great food great service. If you want an option other then a Tavern “stello” is the right place. The house wine is also very good. Thanks to Makhaela for the lovely service.</p><div class="rvw-by"><span class="rvw-name">Bekir Erkus</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Waiters are great (especially Sebastian), loved it here. Ambient is great, it looks really nice, great food, matcha and cocktails! Also Christos, Nikos, Alex and the girl that works with them are wonderful! Surely we'll come back, greetings from Serbia 🫶🏼</p><div class="rvw-by"><span class="rvw-name">Sanja Pavlović</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Amazing restaurant, really delicious food and great atmosphere. Very nice servers and the host with the nice dress was also very hospitable. Will definetly visit again!</p><div class="rvw-by"><span class="rvw-name">ruben kwant</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Excellent food ,very big portions,decent prices,fast service,atmospheric and nice music. Definitely a must for Skala Potamia..Congratulations to the new chef !! Try home-made pizza in traditional oven amongst other.</p><div class="rvw-by"><span class="rvw-name">Κορινα Κοντοδημου</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The sun beds were very comfortable, the food was excellent, and Vasia, the beach service provider, was very friendly and sweet.</p><div class="rvw-by"><span class="rvw-name">Necati f</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Me and my husband came at this restaurant every day. The food was amazing and fresh, the owner was really lovely and welcoming. We want to say a huge thank you to the lovely staff of the restaurant, I don’t remember all the names sorry. They were all amazing, kind and so hard working! You must check this out.</p><div class="rvw-by"><span class="rvw-name">Andreea Pop</span><span class="rvw-src">Google · 2026</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Overall 6/5<br>No other comment<br>Must visit if you stay in the island.<br>The pizza is perfect (Tassos, Special)<br>Everybody but especially Vasia was very kind, and the feeling of the place is perfect!</p><div class="rvw-by"><span class="rvw-name">Kristóf Bernát</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Awesome restaurant on the beach, with tasty food and a curated menu. The team and staff are very lovely. Options for vegetarian and vegan dishes. 💗</p><div class="rvw-by"><span class="rvw-name">Andra Gabriela</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The system is great: you pay for your sunbeds and umbrella, and that amount is credited towards your food and drinks, which is a fantastic deal. The food was plentiful and really tasty. But what truly made our day was the amazing service, especially from Elena. She was so kind, welcoming, and attentive to every detail. Her hospitality made our visit unforgettable.</p><div class="rvw-by"><span class="rvw-name">Melania Mihai</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Wonderful place with outstanding service. Eleftheria was exceptional, attentive, kind, and made us feel looked after all evening!</p><div class="rvw-by"><span class="rvw-name">Lyubomir Kiselov</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Amazing spot for food and beach! We had delicious oven-baked pizza and a fresh Greek salad, absolutely perfect. The staff was super friendly, and Vasia took great care of us. Highly recommend!</p><div class="rvw-by"><span class="rvw-name">Asen Tipov</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We were served by Vasja, and she truly made our experience wonderful. She greeted us with a warm smile and was very professional, patient, and attentive throughout our visit. The service was fast, everything arrived exactly as we ordered, and her positive attitude made us feel very welcome. It’s clear that she enjoys her job and cares about her guests. Thank you, Vasja, for making our time at the restaurant so pleasant!</p><div class="rvw-by"><span class="rvw-name">Milica Vukasinovic</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">the atmosphere between sea and mountains felt like a paradise, the staff was helpful and food delicious,<br>would definitely go back again</p><div class="rvw-by"><span class="rvw-name">Pavlos Markesinis</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We would like to sincerely thanks Sotiris and Elena for their wonderful services and warm hospitality. They made every single day of our holiday more beautiful and enjoyable. Their professionalism, kindness, and smiles turned our stay into an unforgettable experience. We highly recommend them with all our hearts!</p><div class="rvw-by"><span class="rvw-name">Razvan Ionut</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">I enjoy a wonderful meal by the sea, the girl who worked there Vasia is absolutely wonderful and helpful, I would highly recommend this place! :)</p><div class="rvw-by"><span class="rvw-name">Katarina Đorđević</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Ate here several times during my stay. Pizza was amazing and the music was great. Servers are all amazing we had the pleasure to be served by mrkella, she was lovely! Love this place, will be back.</p><div class="rvw-by"><span class="rvw-name">Lejla Had</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Really liked this place, the pepperoni pizza was amazing very fluffy dough with nice crust from the wood oven. The pasta was very good as well. Apart from the food the staff were very friendly and the atmosphere is very nice as well with chillout music Infront of the beach. 5 star from me. Don't hesitate to done here if you are around</p><div class="rvw-by"><span class="rvw-name">Dimitris Papadopoulos</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw rvw--quote"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Nice surprise of a restaurant, different from the others in the area. Special menu and special furniture! Strongly recommended 😀.</p><div class="rvw-by"><span class="rvw-name">spiros grivas</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The pizza and food were absolutely delicious! The service was so kind and welcoming, which made us feel right at home. We’ve already been here twice and will definitely be coming back again. Highly recommended!</p><div class="rvw-by"><span class="rvw-name">Christian Ballies</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">One of the best dining spots in the area! The atmosphere is calm and relaxing, the service is top-notch, and the staff are incredibly friendly — especially Sotiris, who made our visit even more enjoyable 😀. Excellent coordination and marketing with the beach locations as well. A must-visit!</p><div class="rvw-by"><span class="rvw-name">ELENA MALERU</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Amazing food, Vasia was our waitress and made us feel amazing due to her kindness and amazing service. She was very helpful, nice and made our experience here much better than it already was.</p><div class="rvw-by"><span class="rvw-name">Andrei Arsene</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">We were at the beach all day and it was a wonderful experince. We were served by Vasia who was very polite, patient and provided us with a very good service. Overall I wholeheartedly recommend everyone to visit and spend a wonderful day at the beach and at the restaurant.</p><div class="rvw-by"><span class="rvw-name">Cvetan Stanimirov</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">The food was very good, came fast. We were served by Vasia,which was very lovely and helped us very well with the menu. The atmosphere is cosy and the music is not too loud for conversations.</p><div class="rvw-by"><span class="rvw-name">Hristian Ivanov</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Cihat and Elena's customer service and attentiveness are fantastic. They truly complement each other. Cihat's knowledge of Turkish is a plus. They have such a pleasant personality. Their genuine warmth and genuine concern for you, treating you like your own family, is fantastic. Thank you, Cihat and Elena.</p><div class="rvw-by"><span class="rvw-name">Bircan Yazar</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Delicious food, wonderful setting, and very polite staff. A truly unique culinary experience. I would highly recommend it to anyone visiting Thassos. It's an absolute must-visit and a must-try!</p><div class="rvw-by"><span class="rvw-name">Orestis Korlos</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Excellent food. Everything we ordered was perfect. Steak, Pizza, Risotto, Lamb...Everything...one of the best places to eat around the island and value for money as well. Definitely recommended</p><div class="rvw-by"><span class="rvw-name">Charis Spanoudis</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">Probably the best restaurant in Skala Potamia. The staff was high professional, the hostess(didn’t learn her name) was really kind. Markela made us to feel like home. Thanks Markela!<br>Highly recommend this place.</p><div class="rvw-by"><span class="rvw-name">Stanimir Barutchiev</span><span class="rvw-src">Google · 2025</span></div></article>
+    <article class="rvw"><span class="stars" role="img" aria-label="Rated 5 out of 5"></span><p class="rvw-text">I had a wonderful experience at this restaurant. The atmosphere is calm and relaxing, perfect for enjoying a dinner. The staff were friendly and attentive without being intrusive. I highly recommend this place if you’re looking for good food!</p><div class="rvw-by"><span class="rvw-name">Ana Bondoc</span><span class="rvw-src">Google · 2025</span></div></article>
+  </div>
+
+  <div class="wall-foot">
+    <p class="wall-count" id="count" aria-live="polite" hidden></p>
+    <button class="btn btn-line" id="more" type="button" hidden>More kind words</button>
+    <p class="wall-note">Reviews written by guests on Google Maps and shown as posted. Rating and review count as of December 2026.</p>
+  </div>
+</section>
+
+<!-- ═══ VISIT ═════════════════════════════════════════════════ -->
+<div class="visit">
+<section id="book" aria-labelledby="book-h">
+  <div class="book-text rv">
+    <span class="section-label">Find us</span>
+    <h2 id="book-h">Come as<br>you <em>are</em></h2>
+    <p>Walk-ins are always welcome. For larger groups or a special evening, we’d love to hear from you in advance.</p>
+    <div class="book-btns">
+      <a href="tel:+302593061493" class="btn btn-light">Call to reserve</a>
+      <a href="dine.html" class="btn btn-ghost">See the menu</a>
+    </div>
+  </div>
+  <div class="book-details rv">
+    <div class="bd"><span class="bd-label">Hours</span><span class="bd-val">09:30 – 23:30</span></div>
+    <div class="bd"><span class="bd-label">Season</span><span class="bd-val">May – October</span></div>
+    <div class="bd"><span class="bd-label">Phone</span><span class="bd-val"><a href="tel:+302593061493" style="white-space:nowrap">+30 25930 61 493</a></span></div>
+    <div class="bd"><span class="bd-label">Location</span><span class="bd-val">Thassos, Greece</span></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="visit">
+  <a href="/" class="f-logo" aria-label="Stello home"><img src="images/logo-white.svg" alt="Stello" width="1096" height="456" loading="lazy"/></a>
+  <nav class="f-links" aria-label="Footer">
+    <a href="/">Home</a>
+    <a href="dine.html">Menu</a>
+    <a href="reviews" aria-current="page">Reviews</a>
+    <a href="#book">Reserve</a>
+    <a href="mailto:hello@stello-thassos.gr">Contact</a>
+  </nav>
+  <div class="f-social">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="yr">2026</span> Stello · Thassos, Greece</p>
+    <p>hello@stello-thassos.gr</p>
+  </div>
+</footer>
+
+<!-- phones: the two things guests come for, always in reach -->
+<nav class="mbar" aria-label="Quick actions">
+  <a href="dine.html" class="btn btn-line">Menu</a>
+  <a href="#book" class="btn btn-dark">Reserve</a>
+</nav>
+
+<!-- ═══ JS ════════════════════════════════════════════════════ -->
+<script>
+(() => {
+  const nav = document.getElementById('nav');
+  const bar = document.querySelector('.mbar');
+  const book = document.getElementById('book');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    nav.classList.toggle('solid', scrollY > 40);
+    // the quick-action bar steps aside once the reserve section itself is on screen
+    bar.classList.toggle('show', scrollY > innerHeight * .5 && book.getBoundingClientRect().top > innerHeight);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  // Gentle reveal (once), same as the home page
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* The wall: every review is in the page; here they are dealt into columns, a handful at a time,
+     each new card going to whichever column is shortest so nothing already read moves. */
+  const wall = document.getElementById('wall');
+  const cards = [...wall.querySelectorAll('.rvw')];
+  const more = document.getElementById('more');
+  const count = document.getElementById('count');
+  const colsFor = () => innerWidth <= 640 ? 1 : innerWidth <= 1080 ? 2 : 3;
+  const step = () => colsFor() === 1 ? 10 : 24;
+  let n = 0, shown = 0, cols = [];
+
+  const place = card => {
+    let best = cols[0];
+    for (const c of cols) if (c.offsetHeight < best.offsetHeight) best = c;
+    best.append(card);
+    const t = card.querySelector('.rvw-text.clamp'), b = card.querySelector('.rvw-more');
+    // only offer "Read more" when the text really is cut
+    if (t && b && !card.dataset.open && t.scrollHeight <= t.clientHeight + 2) { t.classList.remove('clamp'); b.remove(); }
+    io.observe(card);
+  };
+  const status = () => {
+    count.hidden = false;
+    count.textContent = shown < cards.length ? `Showing ${shown} of ${cards.length}` : `All ${cards.length} reviews`;
+    more.hidden = shown >= cards.length;
+  };
+  const build = () => {
+    n = colsFor();
+    wall.classList.add('cols');
+    wall.replaceChildren();
+    cols = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'col'; wall.append(d); return d; });
+    cards.slice(0, shown).forEach(place);
+    status();
+  };
+  shown = Math.min(step(), cards.length);
+  build();
+
+  more.addEventListener('click', () => {
+    const from = shown;
+    shown = Math.min(shown + step(), cards.length);
+    cards.slice(from, shown).forEach((c, i) => { c.style.transitionDelay = Math.min(i * 40, 400) + 'ms'; place(c); });
+    status();
+    // the button is gone once everything is out: hand keyboard focus to the first new card
+    if (more.hidden) { cards[from].tabIndex = -1; cards[from].focus({ preventScroll: true }); }
+  });
+  wall.addEventListener('click', e => {
+    const b = e.target.closest('.rvw-more');
+    if (!b) return;
+    const card = b.closest('.rvw'), t = card.querySelector('.rvw-text');
+    const open = t.classList.toggle('clamp') === false;
+    card.dataset.open = open ? '1' : '';
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Read less' : 'Read more';
+  });
+  addEventListener('resize', () => { if (colsFor() !== n) build(); });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
